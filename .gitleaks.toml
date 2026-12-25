@@ -1,10 +1,23 @@
-title = "GitLeaks Config — Secret Scanning Portfolio Project"
+title = "Secret Scanning and Rotation Lab"
 
 [extend]
 useDefault = true
 
-[allowlist]
-description = "Allow known demo/fake secrets in simulation files"
-paths = [
-  '''scripts/simulate_leak\.py'''
+[[rules]]
+id = "portfolio-demo-token"
+description = "Synthetic lab-only credential fixture"
+regex = '''LABTOKEN_[a-f0-9]{32}'''
+keywords = ["LABTOKEN_"]
+
+# The old demonstration deliberately committed fake provider-shaped examples.
+# Limit the history exception to the three reviewed commits AND the old fixture path.
+# No path-only or working-tree exclusion; new commits remain scanned.
+[[allowlists]]
+description = "Historical synthetic examples reviewed in original demo commits"
+condition = "AND"
+commits = [
+  "b1fff9db1bbad2738cf99ded3364727e6e8fac28",
+  "73eff7235fd6ad2d805e2eb411520453b15b120a",
+  "ec90f39a562d9641a5cc9aa229e53e369e343101"
 ]
+paths = ['''^scripts/simulate_leak\.py$''']
